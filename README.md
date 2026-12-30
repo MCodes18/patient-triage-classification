@@ -2,9 +2,11 @@
 
 ## Why I chose this project
 
-My research interests lie in the applications of artificial intelligence and machine learning in healthcare and medicine. I chose patient triage for my Machine Learning course project because I wanted to learn more about this area and get hands-on experience building and evaluating a classification model.
+My research interests lie in the applications of artificial intelligence and machine learning in healthcare and medicine. As part of my Machine Learning coursework, I wanted to gain hands-on experience in this domain.
 
-When several patients arrive at the same time, how do frontline health workers decide whom to attend to first? Staffing and infrastructure can make that decision harder to manage. For example, the World Health Organization documents [staffing shortages in rural and remote areas](https://www.who.int/publications/i/item/9789240024229) and [disparities in access to reliable electricity across healthcare facilities](https://www.who.int/news-room/fact-sheets/detail/electricity-in-health-care-facilities/).
+While looking into potential problem statements, I came across the challenges associated with patient prioritisation in healthcare settings, particularly when the number of patients exceeds the resources available to attend to them.
+
+According to the [World Health Organization (WHO)](https://www.who.int/publications/i/item/9789240024229), approximately two billion people living in rural and remote areas have limited access to essential health services.
 
 For this project, I focused on two questions. Could I train a model to classify patient records into four priority levels using the available measurements? If the model classified a case as critical, could I identify which inputs influenced that prediction?
 
