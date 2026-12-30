@@ -2,11 +2,11 @@
 
 ## Why I chose this project
 
-I started this as part of my Machine Learning course. I wanted to explore how ML and AI could be used in healthcare, and one question I kept coming back to was how frontline health workers decide whom to attend to first when several patients arrive at the same time.
+My research interests lie in the applications of artificial intelligence and machine learning in healthcare and medicine. I chose patient triage for my Machine Learning course project because I wanted to learn more about this area and get hands-on experience building and evaluating a classification model.
 
-I was particularly interested in rural healthcare. The [World Health Organization's guideline on rural and remote health workers](https://www.who.int/publications/i/item/9789240024229) discusses the difficulty of recruiting and retaining enough staff in these areas. Even running a digital tool can be a challenge. [WHO's report on electricity in healthcare facilities](https://www.who.int/news-room/fact-sheets/detail/electricity-in-health-care-facilities/) describes how rural facilities often have less reliable power than urban facilities in the same country.
+When several patients arrive at the same time, how do frontline health workers decide whom to attend to first? Staffing and infrastructure can make that decision harder to manage. For example, the World Health Organization documents [staffing shortages in rural and remote areas](https://www.who.int/publications/i/item/9789240024229) and [disparities in access to reliable electricity across healthcare facilities](https://www.who.int/news-room/fact-sheets/detail/electricity-in-health-care-facilities/).
 
-That got me thinking. Given a set of measurements, could I build a preliminary model that assigns a priority level to a patient record? And if it predicts a case as critical, can I see which inputs influenced that prediction?
+For this project, I focused on two questions. Could I train a model to classify patient records into four priority levels using the available measurements? If the model classified a case as critical, could I identify which inputs influenced that prediction?
 
 I used the [Patient Priority Classification dataset on Kaggle](https://www.kaggle.com/datasets/hossamahmedaly/patient-priority-classification). These are the four categories I used in my [notebook](ManaswiniS_MLProject.ipynb).
 
@@ -17,7 +17,7 @@ I used the [Patient Priority Classification dataset on Kaggle](https://www.kaggl
 | 🟠 Orange | Urgent | 346 |
 | 🔴 Red | Critical | 129 |
 
-Rural healthcare motivated the project. I haven't established that the dataset represents rural clinics or that all eight inputs would be available when a patient arrives. **This is a coursework prototype for exploring ML. It hasn't been validated for patient care.**
+I haven't verified whether all eight inputs would be available when a patient arrives. **This is a coursework prototype for exploring ML. It hasn't been validated for patient care.**
 
 ## How I approached the problem
 
@@ -114,4 +114,4 @@ The first thing I'd ask a frontline health worker is **which of these eight meas
 
 I'd also like to work with clinicians to define the cost of different errors. A red case predicted as orange and one predicted as green both count as a single miss in red recall. I'd like to evaluate those errors separately, then test the models on independent records with enough critical cases to compare age groups.
 
-Finally, I'd test whether the app can run reliably on the hardware available at a rural facility, including when internet access is intermittent.
+Finally, I'd test whether the app can run reliably on the hardware available at a healthcare facility, including when internet access is intermittent.
