@@ -36,7 +36,7 @@ I used random forest feature importance to narrow the 20 input columns down to e
 | Tuned random forest | 0.9567 | 0.9956 | 1.0000 |
 | Tuned XGBoost | 0.9861 | 0.9861 | 0.9615 |
 
-[See the notebook](triage.ipynb) for the EDA, training experiments and SHAP plots.
+[See the notebook](ManaswiniS_MLProject.ipynb) for the EDA, training experiments and SHAP plots.
 
 ## Why are the scores so high?
 
@@ -58,16 +58,15 @@ There were 352 test cases over age 65. How many were labelled red? Zero. Reporti
 
 ## Reproduce the checks
 
-Download and extract `patient_priority.csv` from the dataset linked above. Then run these commands from the project folder, adjusting the CSV path if needed.
+Download and extract `patient_priority.csv` from the dataset linked above into the project folder. With the app dependencies installed, run the following commands.
 
 ```bash
-python verify.py patient_priority.csv
-python -m pip install imbalanced-learn==0.14.2
-python cross_validate.py patient_priority.csv
+python -m pip install jupyter imbalanced-learn==0.14.2 matplotlib seaborn shap
+python -m jupyter notebook ManaswiniS_MLProject.ipynb
 ```
 
-[verify.py](verify.py) compares predictions and probabilities for all 1,311 test rows against the notebook's preprocessing, runs the decision tree experiment and tests the four Streamlit presets. [cross_validate.py](cross_validate.py) runs the five-fold check.
+You can run the last two sections independently. The first compares all 1,311 predictions and probabilities against the notebook's preprocessing, checks for duplicate inputs, fits the decision trees and tests the Streamlit interface. The second runs the five-fold validation.
 
-To rerun the notebook, install Jupyter, matplotlib, seaborn and shap in addition to the packages above. The notebook saves the original pickle files. The demo loads the exported [XGBoost model](triage.ubj) and [scaling parameters](features.json).
+The app uses the five pickle files in this folder. Only load pickle files you trust. The scaler was saved with scikit-learn 1.6.1. Version 1.8.0 warns about the difference, so I checked the transformed values against a freshly fitted scaler. The notebook leaves the bundled files alone unless you enable `EXPORT_MODEL`.
 
 This is an educational ML project. I haven't validated it for clinical use.

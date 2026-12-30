@@ -1,8 +1,52 @@
-import json
+from pathlib import Path
+import pickle
+
 import pandas as pd
 import streamlit as st
+import xgboost as xgb
 
-from inference import ROOT, SPEC, explain, predict
+ROOT = Path(__file__).resolve().parent
+
+
+@st.cache_resource
+def artifacts():
+    # Only load the trusted files shipped with this project.
+    def load(name):
+        with (ROOT / f"{name}.pkl").open("rb") as stream:
+            return pickle.load(stream)
+
+    model = load("best_model")
+    scaler = load("scaler")
+    columns = load("model_features")
+    selected = load("top_features")
+    mapping = load("class_mapping")
+    if list(scaler.feature_names_in_) != columns or model.n_features_in_ != len(selected):
+        raise ValueError("Incompatible model and scaler files")
+    return model, scaler, columns, selected, mapping
+
+
+def prepare(rows):
+    _, scaler, columns, selected, _ = artifacts()
+    # StandardScaler works column by column. Only the selected eight reach XGBoost.
+    full = pd.DataFrame([scaler.mean_] * len(rows), columns=columns)
+    full[selected] = rows[selected].to_numpy()
+    return scaler.transform(full)[:, [columns.index(key) for key in selected]]
+
+
+def predict(rows):
+    model, _, _, _, mapping = artifacts()
+    inputs = prepare(rows)
+    scores = pd.DataFrame(model.predict_proba(inputs), columns=[mapping[i] for i in model.classes_])
+    return [mapping[i] for i in model.predict(inputs)], scores
+
+
+def explain(values):
+    model, _, _, _, mapping = artifacts()
+    data = xgb.DMatrix(prepare(pd.DataFrame([values])))
+    booster = model.get_booster()
+    parts = booster.predict(data, pred_contribs=True)[0]
+    winner = int(booster.predict(data)[0].argmax())
+    return mapping[winner], parts[winner]
 
 
 # Fictional examples, in the named order below. Case names never enter the model.
@@ -110,7 +154,7 @@ def contributions(values):
         st.write(f"Each bar shows how one input moved the raw score for {label}. "
                  "Positive values raise it and negative values lower it.")
         scale = max(abs(parts[:-1]).max(), 0.01)
-        for feature, score in sorted(zip(SPEC["features"], parts[:-1]), key=lambda item: -abs(item[1])):
+        for feature, score in sorted(zip(artifacts()[3], parts[:-1]), key=lambda item: -abs(item[1])):
             width = abs(score) / scale * 50
             start = 50 if score >= 0 else 50 - width
             color = "#18a68a" if score >= 0 else "#9382dd"
@@ -149,7 +193,13 @@ def compare():
 
 def subgroups():
     st.subheader("How many red cases did each group include?")
-    rows = json.loads((ROOT / "groups.json").read_text())
+    rows = [
+        ['Age', 'Up to 40', 47, 7, 7, 1.0],
+        ['Age', '41 to 65', 912, 19, 18, 0.9821],
+        ['Age', 'Over 65', 352, 0, 0, 1.0],
+        ['Gender code', '0', 619, 3, 3, 0.9819],
+        ['Gender code', '1', 692, 23, 22, 0.9923],
+    ]
     df = pd.DataFrame(rows, columns=["Grouping", "Group", "Cases", "Red cases", "Detected", "Macro F1"])
     df["Red recall"] = [f"{hits/n:.1%}" if n else "N/A" for n,hits in zip(df["Red cases"],df["Detected"])]
     st.dataframe(df, hide_index=True)
