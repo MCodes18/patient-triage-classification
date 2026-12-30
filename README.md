@@ -1,4 +1,4 @@
-# Triage Explorer
+# Patient Triage Classifier based on Rural Settings
 
 ## Why I chose this project
 
@@ -19,9 +19,9 @@ I used the [Patient Priority Classification dataset on Kaggle](https://www.kaggl
 | 🟠 Orange | Urgent | 346 |
 | 🔴 Red | Critical | 129 |
 
-I haven't verified whether all eight inputs would be available when a patient arrives. **This is a coursework prototype for exploring ML. It hasn't been validated for patient care.**
+I haven't verified whether all eight inputs would be available when a patient arrives. **This is a coursework prototype for exploring ML. It hasn't been validated for patient care yet.**
 
-## How I approached the problem
+## How I approached my project
 
 1. **Clean the data.** I removed the index column and dropped records with a missing triage label or gender. That left 6,551 of the original 6,962 rows.
 2. **Explore the class distribution.** Around 86% of the records were yellow. A model that predicted yellow every time would get roughly 86% accuracy and miss every critical case. That's why I tracked recall for red separately.
@@ -106,10 +106,9 @@ The last two sections run independently of the training cells. They check the ap
 | `model_features.pkl` | Original 20 input columns in the order expected by the scaler |
 | `top_features.pkl` | Eight selected features in the order expected by XGBoost |
 | `class_mapping.pkl` | Mapping from numeric predictions to the four colours |
-| `README.md` and `.gitignore` | Project documentation and rules for keeping local files out of Git |
 
 ## Future scope
 
-So far, I've worked with a single dataset. I'd like to extend this project to larger, more diverse datasets and see how well the models perform across different patient populations and healthcare settings.
+So far, I have worked with a single dataset. I would like to extend this project to larger, more diverse datasets and see how well the models perform across different patient populations and healthcare settings.
 
-I'm also interested in exploring how the choice of features affects the predictions, especially when only limited information is available. Another aspect I'd like to look into is how useful the explanations are to healthcare professionals when they review a prediction.
+I am also interested in exploring how the choice of features affects the predictions, especially when only limited information is available. Another aspect I would like to look into is how useful the explanations are to healthcare professionals when they review a prediction.
