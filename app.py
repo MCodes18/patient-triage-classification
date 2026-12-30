@@ -123,7 +123,7 @@ def main():
     </style>
     <div style="display:flex;align-items:center;gap:12px">
       <span style="background:#11786f;color:white;border-radius:10px;padding:6px 13px;font-size:24px;font-weight:bold">+</span>
-      <div><div style="font-size:11px;letter-spacing:2px;font-weight:700;opacity:.72">XGBOOST &nbsp; / &nbsp; INTERACTIVE DEMO</div>
+      <div><div style="font-size:11px;letter-spacing:2px;font-weight:700;opacity:.72">XGBOOST</div>
       <h1>Triage explorer</h1></div>
     </div>""")
     st.caption("Fictional cases for an ML demonstration. Do not use for patient care.")
