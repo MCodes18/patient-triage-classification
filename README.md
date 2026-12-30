@@ -73,7 +73,7 @@ From the project folder, run
 streamlit run app.py
 ```
 
-Choose one of the four fictional cases, edit the inputs or select **Reset case**. The **Model comparison** and **Subgroup analysis** tabs show the original test results. The app runs without the Kaggle CSV.
+Choose one of the four fictional cases, edit the inputs or select **Reset case**. The **Model comparison** and **Subgroup analysis** tabs show the original test results. The app runs without the Kaggle CSV. I verified that its predictions and probabilities matched the notebook's for all 1,311 test records.
 
 <details>
 <summary>Setting up a new environment or running the notebook</summary>
@@ -83,8 +83,6 @@ I tested the app with Python 3.14 and these package versions.
 ```bash
 python -m pip install streamlit==1.57.0 xgboost==3.2.0 pandas==3.0.3 numpy==2.4.6 scikit-learn==1.8.0
 ```
-
-The saved scaler uses scikit-learn 1.6.1, so 1.8.0 displays a version warning. I checked the scaled inputs against a freshly fitted scaler and verified that the app reproduced the notebook pipeline's predictions and probabilities for all 1,311 test records.
 
 For the notebook, download and extract `patient_priority.csv` from Kaggle into the project folder, then run
 
@@ -110,10 +108,8 @@ The last two sections run independently of the training cells. They check the ap
 | `class_mapping.pkl` | Mapping from numeric predictions to the four colours |
 | `README.md` and `.gitignore` | Project documentation and rules for keeping local files out of Git |
 
-## Where I'd take this next
+## Future scope
 
-The first thing I'd ask a frontline health worker is **which of these eight measurements do you actually have when someone walks in?** If cholesterol or plasma glucose results aren't available, I'd train a second model using only the information available at intake and compare how often each model misses a red case.
+So far, I've worked with a single dataset. I'd like to extend this project to larger, more diverse datasets and see how well the models perform across different patient populations and healthcare settings.
 
-I'd also like to work with clinicians to define the cost of different errors. A red case predicted as orange and one predicted as green both count as a single miss in red recall. I'd like to evaluate those errors separately, then test the models on independent records with enough critical cases to compare age groups.
-
-Finally, I'd test whether the app can run reliably on the hardware available at a healthcare facility, including when internet access is intermittent.
+I'm also interested in exploring how the choice of features affects the predictions, especially when only limited information is available. Another aspect I'd like to look into is how useful the explanations are to healthcare professionals when they review a prediction.
